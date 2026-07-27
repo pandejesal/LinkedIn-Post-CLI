@@ -40,6 +40,39 @@ def get_person_urn_legacy(access_token):
         print(response.text)
         sys.exit(1)
 
+def generate_ai_post(openai_key, prompt):
+    """Generate a LinkedIn post using the OpenAI API."""
+    print("Generating post with AI...")
+    url = "https://api.openai.com/v1/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {openai_key}",
+        "Content-Type": "application/json"
+    }
+    
+    system_prompt = "You are a professional LinkedIn ghostwriter. Write an engaging, well-formatted LinkedIn post based on the user's prompt. Do not include a title like 'Here is your post', just the raw post text ready to be published."
+    
+    payload = {
+        "model": "gpt-3.5-turbo",
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": prompt}
+        ],
+        "temperature": 0.7
+    }
+    
+    response = requests.post(url, headers=headers, json=payload)
+    
+    if response.status_code == 200:
+        post_text = response.json()["choices"][0]["message"]["content"].strip()
+        print("\n--- AI Generated Post ---")
+        print(post_text)
+        print("-------------------------\n")
+        return post_text
+    else:
+        print(f"\n❌ Error generating AI post: {response.status_code}")
+        print(response.text)
+        sys.exit(1)
+
 def create_post(access_token, author_urn, text):
     """Create a text post on LinkedIn."""
     url = "https://api.linkedin.com/v2/ugcPosts"
@@ -77,18 +110,38 @@ def create_post(access_token, author_urn, text):
         sys.exit(1)
 
 def main():
-    parser = argparse.ArgumentParser(description="LinkedIn CLI Tool - Post to LinkedIn from your terminal.")
+    parser = argparse.ArgumentParser(description="LinkedIn CLI Tool - Post to LinkedIn from your terminal, with optional AI generation.")
     parser.add_argument("-t", "--token", required=True, help="Your LinkedIn OAuth Access Token")
-    parser.add_argument("-p", "--post", required=True, help="The text content of your post. Use quotes for multiple words.")
+    
+    # Mutually exclusive group: Either provide direct text or an AI prompt
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("-p", "--post", help="The direct text content of your post. Use quotes for multiple words.")
+    group.add_argument("--prompt", help="A prompt for the AI to generate your post.")
+    
+    parser.add_argument("--openai-key", help="Your OpenAI API Key (Required if using --prompt)")
     
     args = parser.parse_args()
+    
+    if args.prompt and not args.openai_key:
+        parser.error("--openai-key is required when using --prompt")
     
     print("Authenticating with LinkedIn...")
     author_urn = get_person_urn(args.token)
     print(f"Authenticated as: {author_urn}")
     
-    print(f"Publishing post: '{args.post}'")
-    create_post(args.token, author_urn, args.post)
+    post_text = args.post
+    
+    if args.prompt:
+        post_text = generate_ai_post(args.openai_key, args.prompt)
+        
+        # Optional: Ask for confirmation before posting when using AI
+        confirm = input("Do you want to publish this AI-generated post to LinkedIn? (y/n): ")
+        if confirm.lower() != 'y':
+            print("Post cancelled.")
+            sys.exit(0)
+    
+    print(f"Publishing post...")
+    create_post(args.token, author_urn, post_text)
 
 if __name__ == "__main__":
     main()

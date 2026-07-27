@@ -1,11 +1,12 @@
-# LinkedIn CLI Poster
+# LinkedIn CLI Poster (With AI Ghostwriter)
 
-A lightweight command-line tool to make text posts to LinkedIn directly from your terminal.
+A lightweight command-line tool to make text posts to LinkedIn directly from your terminal. It now features an optional AI integration to generate professional LinkedIn posts based on a prompt!
 
 ## Prerequisites
 
 1. **Python 3**: Ensure you have Python installed on your machine.
 2. **LinkedIn Developer Account**: You will need to create an app on LinkedIn to get API credentials.
+3. **OpenAI API Key (Optional)**: If you want to use the AI generator, you will need an API key from [OpenAI](https://platform.openai.com/api-keys).
 
 ## Step 1: Create a LinkedIn Developer Application
 
@@ -49,14 +50,28 @@ pip install -r requirements.txt
 
 ## Step 4: Run the Tool!
 
-Now you can run the script to post to LinkedIn. Replace `<YOUR_TOKEN>` with your actual token, and put your post content inside quotes.
+You can run the script in two modes:
+
+### Mode A: Post your own text directly
+
+Replace `<YOUR_LINKEDIN_TOKEN>` with your actual token, and put your post content inside quotes.
 
 ```bash
-python3 linkedin_cli.py --token "<YOUR_TOKEN>" --post "Hello world! This is my first post from my custom CLI tool!"
+python3 linkedin_cli.py --token "<YOUR_LINKEDIN_TOKEN>" --post "Hello world! This is my first post from my custom CLI tool!"
+```
+
+### Mode B: Have AI write the post for you
+
+If you want the AI to write the post, pass your OpenAI API key and a prompt. The script will generate the post, show it to you for confirmation, and then publish it!
+
+```bash
+python3 linkedin_cli.py --token "<YOUR_LINKEDIN_TOKEN>" --openai-key "<YOUR_OPENAI_KEY>" --prompt "Write a short, engaging post about how excited I am to learn Python and automation."
 ```
 
 ### Options
 
 * `-t` or `--token`: Your LinkedIn OAuth Access Token.
-* `-p` or `--post`: The text you want to post.
+* `-p` or `--post`: The direct text you want to post.
+* `--prompt`: A prompt for the AI to generate your post.
+* `--openai-key`: Your OpenAI API Key (Required if using `--prompt`).
 * `-h` or `--help`: Show the help menu.
