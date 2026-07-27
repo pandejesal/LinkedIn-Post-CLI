@@ -1,12 +1,12 @@
-# LinkedIn CLI Poster (With AI Ghostwriter)
+# LinkedIn CLI Poster (With Free AI Ghostwriter)
 
-A lightweight command-line tool to make text posts to LinkedIn directly from your terminal. It now features an optional AI integration to generate professional LinkedIn posts based on a prompt!
+A lightweight command-line tool to make text posts to LinkedIn directly from your terminal. It now features an optional, **100% free** AI integration using Google Gemini to generate professional LinkedIn posts based on a prompt!
 
 ## Prerequisites
 
 1. **Python 3**: Ensure you have Python installed on your machine.
 2. **LinkedIn Developer Account**: You will need to create an app on LinkedIn to get API credentials.
-3. **OpenAI API Key (Optional)**: If you want to use the AI generator, you will need an API key from [OpenAI](https://platform.openai.com/api-keys).
+3. **Google Gemini API Key (Optional)**: If you want to use the AI generator for free, get an API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
 
 ## Step 1: Create a LinkedIn Developer Application
 
@@ -60,12 +60,12 @@ Replace `<YOUR_LINKEDIN_TOKEN>` with your actual token, and put your post conten
 python3 linkedin_cli.py --token "<YOUR_LINKEDIN_TOKEN>" --post "Hello world! This is my first post from my custom CLI tool!"
 ```
 
-### Mode B: Have AI write the post for you
+### Mode B: Have Free AI write the post for you
 
-If you want the AI to write the post, pass your OpenAI API key and a prompt. The script will generate the post, show it to you for confirmation, and then publish it!
+If you want the AI to write the post, pass your Gemini API key and a prompt. The script will generate the post, show it to you for confirmation, and then publish it!
 
 ```bash
-python3 linkedin_cli.py --token "<YOUR_LINKEDIN_TOKEN>" --openai-key "<YOUR_OPENAI_KEY>" --prompt "Write a short, engaging post about how excited I am to learn Python and automation."
+python3 linkedin_cli.py --token "<YOUR_LINKEDIN_TOKEN>" --gemini-key "<YOUR_GEMINI_KEY>" --prompt "Write a short, engaging post about how excited I am to learn Python and automation."
 ```
 
 ### Options
@@ -73,5 +73,5 @@ python3 linkedin_cli.py --token "<YOUR_LINKEDIN_TOKEN>" --openai-key "<YOUR_OPEN
 * `-t` or `--token`: Your LinkedIn OAuth Access Token.
 * `-p` or `--post`: The direct text you want to post.
 * `--prompt`: A prompt for the AI to generate your post.
-* `--openai-key`: Your OpenAI API Key (Required if using `--prompt`).
+* `--gemini-key`: Your free Google Gemini API Key (Required if using `--prompt`).
 * `-h` or `--help`: Show the help menu.
